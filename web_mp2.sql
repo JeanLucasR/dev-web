@@ -33,7 +33,8 @@ CREATE TABLE `guiches` (
   `atende_cnh` tinyint(1) DEFAULT NULL,
   `atende_emissao` tinyint(1) DEFAULT NULL,
   `atende_lic` tinyint(1) DEFAULT NULL,
-  `abertura` datetime DEFAULT NULL
+  `abertura` datetime DEFAULT NULL,
+  `prioritarias_consecutivas` int NOT NULL DEFAULT 0
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
@@ -56,7 +57,11 @@ CREATE TABLE `senhas` (
   `prioridade` tinyint(1) DEFAULT NULL,
   `tipo` varchar(20) DEFAULT NULL,
   `stat` varchar(50) DEFAULT 'AGUARDANDO',
-  `emissao` datetime DEFAULT NULL
+  `emissao` datetime DEFAULT NULL,
+  `chamada` datetime DEFAULT NULL,
+  `inicio_atendimento` datetime DEFAULT NULL,
+  `termino_atendimento` datetime DEFAULT NULL,
+  `guiche_id` int DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 
@@ -98,6 +103,10 @@ ALTER TABLE `guiches`
 --
 ALTER TABLE `senhas`
   MODIFY `ID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=1;
+ALTER TABLE `senhas`
+  ADD INDEX `idx_senhas_guiche_stat` (`guiche_id`, `stat`),
+  ADD INDEX `idx_senhas_fila` (`stat`, `prioridade`, `emissao`, `ID`),
+  ADD CONSTRAINT `fk_senhas_guiche` FOREIGN KEY (`guiche_id`) REFERENCES `guiches` (`ID`);
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
