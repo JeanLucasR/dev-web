@@ -19,6 +19,7 @@ public class GuicheServlet extends HttpServlet{
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws IOException {
 
+        resp.setContentType("application/json;charset=UTF-8");
         String idString = req.getParameter("id");
         String CString = req.getParameter("CNH");
         String EString = req.getParameter("emissao");
@@ -31,6 +32,11 @@ public class GuicheServlet extends HttpServlet{
             boolean LIC = Boolean.parseBoolean(LICString);
 
             
+            if ((id != 1 && id != 2) || (!C && !E && !LIC)) {
+                resp.setStatus(HttpServletResponse.SC_BAD_REQUEST);
+                resp.getWriter().write(gson.toJson(Map.of("erro", "Escolha um guichê válido e ao menos um tipo.")));
+                return;
+            }
             AtendenteService service = new AtendenteService(id, C, E, LIC);
 
             if (!service.abrirGuiche()) {
@@ -44,6 +50,9 @@ public class GuicheServlet extends HttpServlet{
             sessao.setAttribute("id", id);
 
             resp.sendRedirect("atendente.html?id=" + id);
+        } catch (IllegalStateException e){
+            resp.setStatus(HttpServletResponse.SC_CONFLICT);
+            resp.getWriter().write(gson.toJson(Map.of("erro", e.getMessage())));
         } catch (NumberFormatException e){
             resp.setStatus(HttpServletResponse.SC_BAD_REQUEST);
             resp.getWriter().write(gson.toJson(Map.of("erro", "ID deve ser um número inteiro")));
