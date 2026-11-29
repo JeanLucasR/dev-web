@@ -1,0 +1,65 @@
+.user-app {
+    max-width: 720px;
+    margin: 40px auto;
+    padding: 0 20px;
+    text-align: center;
+    font-family: Arial, sans-serif;
+}
+
+.user-app button {
+    padding: 12px 20px;
+    font-size: 16px;
+}
+
+.type-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    max-width: 520px;
+    margin: 28px auto;
+}
+
+.type-options button {
+    min-height: 64px;
+}
+
+.priority-section {
+    margin: 36px auto;
+}
+
+.priority-options {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 20px;
+}
+
+.priority-options button {
+    min-width: 140px;
+    min-height: 64px;
+    font-size: 20px;
+}
+
+.user-app button.back-button {
+    padding: 8px 16px;
+}
+
+.confirmation-card {
+    max-width: 480px;
+    margin: 24px auto;
+    padding: 12px 20px;
+    border: 1px solid #999;
+    text-align: left;
+}
+
+.result-code {
+    margin: 24px 0;
+    font-size: 56px;
+}
+
+.result-details {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+}

@@ -32,23 +32,19 @@ public class AtendenteService {
         guiche = new Guiche(id, dto.atende_cnh(), dto.atende_emissao(), dto.atende_lic(), dto.abertura());
     }
 
-    public boolean abrirGuiche(){
+    public void abrirGuiche() throws SQLException {
         if (guiche.getQtdTipos() == 0)
             throw new IllegalStateException("Escolha pelo menos um tipo de atendimento.");
-        try{
-            return executarTransacao((conn, contador) -> {
-                if (senhasDao.recuperarSenhaAtual(conn, guiche.getId()) != null) {
-                    GuicheDto dto = guichesDao.recuperarGuiche(conn, guiche.getId());
-                    if (dto.atende_cnh() == guiche.isCNH() && dto.atende_emissao() == guiche.isEmissao()
-                        && dto.atende_lic() == guiche.isLic()) return true;
-                    throw new IllegalStateException("Finalize a senha atual antes de reconfigurar o guichê.");
-                }
-                guichesDao.abrirGuiche(conn, guiche);
-                return true;
-            });
-        }catch (SQLException e){
-            return false;
-        }
+        executarTransacao((conn, contador) -> {
+            if (senhasDao.recuperarSenhaAtual(conn, guiche.getId()) != null) {
+                GuicheDto dto = guichesDao.recuperarGuiche(conn, guiche.getId());
+                if (dto.atende_cnh() == guiche.isCNH() && dto.atende_emissao() == guiche.isEmissao()
+                    && dto.atende_lic() == guiche.isLic()) return null;
+                throw new IllegalStateException("Finalize a senha atual antes de reconfigurar o guichê.");
+            }
+            guichesDao.abrirGuiche(conn, guiche);
+            return null;
+        });
     }
 
     public Senha chamarSenha() throws SQLException {

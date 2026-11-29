@@ -1,0 +1,31 @@
+.at-app {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 24px;
+    text-align: center;
+    font-family: Arial, sans-serif;
+}
+
+.action-buttons, .action-group {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+}
+
+
+.action-buttons button {
+    min-height: 56px;
+    padding: 14px 24px;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.queue-section {
+    margin: 28px auto 0;
+}
+
+.queue-section th, .queue-section td {
+    padding: 10px 16px;
+    border: 1px solid #999;
+}

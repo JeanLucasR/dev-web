@@ -6,12 +6,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Interface do Atendente</title>
 
+    <link rel="stylesheet" href="css/atendenteCSS.css">
     <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
     <script src="js/atendenteApp.js" defer></script>
 </head>
 
 <body>
-    <div id="app">
+    <div id="app" class="at-app">
         <h1>Guichê {{ guiche }}</h1>
 
         <p v-if="tipos.length">
@@ -56,37 +57,39 @@
             <p>{{ conectado ? "Guichê livre" : "Aguardando conexão" }}</p>
         </div>
 
-        <button @click="executar('chamar')"
-                :disabled="!podeChamar">
-            Chamar próxima senha
-        </button>
-
-        <div v-if="atual && atual.status === 'CHAMADA'">
-
-            <button @click="executar('rechamar')"
-                    :disabled="!podeOperar">
-                Chamar novamente
+        <div class="action-buttons">
+            <button @click="executar('chamar')"
+                    :disabled="!podeChamar">
+                Chamar próxima senha
             </button>
 
-            <button @click="executar('iniciar')"
-                    :disabled="!podeOperar">
-                Iniciar atendimento
-            </button>
+            <div v-if="atual && atual.status === 'CHAMADA'" class="action-group">
 
-            <button @click="executar('ausente')"
-                    :disabled="!podeOperar">
-                Marcar como ausente
-            </button>
+                <button @click="executar('rechamar')"
+                        :disabled="!podeOperar">
+                    Chamar novamente
+                </button>
 
-        </div>
+                <button @click="executar('iniciar')"
+                        :disabled="!podeOperar">
+                    Iniciar atendimento
+                </button>
 
-        <div v-if="atual && atual.status === 'EM ATENDIMENTO'">
+                <button @click="executar('ausente')"
+                        :disabled="!podeOperar">
+                    Marcar como ausente
+                </button>
 
-            <button @click="executar('finalizar')"
-                    :disabled="!podeOperar">
-                Finalizar atendimento
-            </button>
+            </div>
 
+            <div v-if="atual && atual.status === 'EM ATENDIMENTO'" class="action-group">
+
+                <button @click="executar('finalizar')"
+                        :disabled="!podeOperar">
+                    Finalizar atendimento
+                </button>
+
+            </div>
         </div>
 
         <p v-if="ocupado">
@@ -95,33 +98,35 @@
 
         <hr>
 
-        <h2>Fila de espera</h2>
+        <section class="queue-section">
+            <h2>Fila de espera</h2>
 
-        <p>Atualização automática a cada 2 segundos.</p>
+            <p>Atualização automática a cada 2 segundos.</p>
 
-        <table v-if="fila.length">
-            <thead>
-                <tr>
-                    <th>Senha</th>
-                    <th>Tipo de atendimento</th>
-                    <th>Prioridade</th>
-                </tr>
-            </thead>
+            <table v-if="fila.length">
+                <thead>
+                    <tr>
+                        <th>Senha</th>
+                        <th>Tipo de atendimento</th>
+                        <th>Prioridade</th>
+                    </tr>
+                </thead>
 
-            <tbody>
-                <tr v-for="(senha, indice) in fila" :key="indice">
-                    <td>{{ senha.codigo }}</td>
-                    <td>{{ descreverTipo(senha.tipo) }}</td>
-                    <td>
-                        {{ senha.prioridade ? "Prioritária" : "Normal" }}
-                    </td>
-                </tr>
-            </tbody>
-        </table>
+                <tbody>
+                    <tr v-for="(senha, indice) in fila" :key="indice">
+                        <td>{{ senha.codigo }}</td>
+                        <td>{{ descreverTipo(senha.tipo) }}</td>
+                        <td>
+                            {{ senha.prioridade ? "Prioritária" : "Normal" }}
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
 
-        <p v-else>
-            {{ conectado ? "Nenhuma senha aguardando." : "Fila indisponível." }}
-        </p>
+            <p v-else>
+                {{ conectado ? "Nenhuma senha aguardando." : "Fila indisponível." }}
+            </p>
+        </section>
 
     </div>
 </body>

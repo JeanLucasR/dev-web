@@ -1,6 +1,7 @@
 package controller;
 
 import java.io.IOException;
+import java.sql.SQLException;
 import java.util.Map;
 
 import com.google.gson.Gson;
@@ -39,23 +40,22 @@ public class GuicheServlet extends HttpServlet{
             }
             AtendenteService service = new AtendenteService(id, C, E, LIC);
 
-            if (!service.abrirGuiche()) {
-                resp.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
-                resp.getWriter().write(gson.toJson(Map.of("erro", "Não foi possível abrir o guichê.")));
-                return;
-            }
-
+            service.abrirGuiche();
 
             HttpSession sessao = req.getSession(true);
             sessao.setAttribute("id", id);
 
             resp.sendRedirect("atendente.html?id=" + id);
+        } catch (SQLException e) {
+            getServletContext().log("Falha ao iniciar o guichê.", e);
+            resp.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
+            resp.getWriter().write(gson.toJson(Map.of("erro", "Não foi possível iniciar o guichê. Consulte o log do servidor.")));
         } catch (IllegalStateException e){
             resp.setStatus(HttpServletResponse.SC_CONFLICT);
             resp.getWriter().write(gson.toJson(Map.of("erro", e.getMessage())));
         } catch (NumberFormatException e){
             resp.setStatus(HttpServletResponse.SC_BAD_REQUEST);
             resp.getWriter().write(gson.toJson(Map.of("erro", "ID deve ser um número inteiro")));
-        } 
+        }
     }
 }

@@ -6,20 +6,19 @@
 
     <title>Emissão de senha</title>
 
+    <link rel="stylesheet" href="css/UserCSS.css">
     <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
     <script src="js/usuarioApp.js" defer></script>
 </head>
 
 <body>
-    <div id="app">
+    <div id="app" class="user-app">
 
         <section v-if="etapa === 'tipo'">
             <h2>Bem-vindo(a)!</h2>
             <h2>Qual serviço deseja realizar?</h2>
 
-            <br>
-
-            <p>
+            <div class="type-options">
                 <button @click="selecionarTipo('E')">
                     Emissão de documento
                 </button>
@@ -27,52 +26,54 @@
                 <button @click="selecionarTipo('C')">
                     Renovação de CNH
                 </button>
-            </p>
 
-            <p>
                 <button @click="selecionarTipo('LIC')">
                     Licenciamento
                 </button>
-            </p>
+            </div>
         </section>
 
         <section v-else-if="etapa === 'prioridade'">
 
-            <button @click="voltarParaTipo()">
+            <button class="back-button" @click="voltarParaTipo()">
                 Voltar
             </button>
 
-            <h2>Atendimento prioritário?</h2>
+            <div class="priority-section">
+                <h2>Atendimento prioritário?</h2>
 
-            <p>
-                <button @click="selecionarPrioridade(true)">
-                    Sim
-                </button>
+                <div class="priority-options">
+                    <button @click="selecionarPrioridade(true)">
+                        Sim
+                    </button>
 
-                <button @click="selecionarPrioridade(false)">
-                    Não
-                </button>
-            </p>
+                    <button @click="selecionarPrioridade(false)">
+                        Não
+                    </button>
+                </div>
+            </div>
         </section>
 
         <section v-else-if="etapa === 'confirmacao'">
             <h2>Confirme os dados</h2>
 
-            <p>
-                <strong>Serviço:</strong>
-                {{ descricaoTipo(novo.tipo) }}
-            </p>
+            <div class="confirmation-card">
+                <p>
+                    <strong>Serviço:</strong>
+                    {{ descricaoTipo(novo.tipo) }}
+                </p>
 
-            <p>
-                <strong>Prioridade:</strong>
-                {{ novo.prioridade ? 'Sim' : 'Não' }}
-            </p>
+                <p>
+                    <strong>Prioridade:</strong>
+                    {{ novo.prioridade ? 'Sim' : 'Não' }}
+                </p>
+            </div>
 
             <button @click="novaSenha()" :disabled="salvando">
                 Confirmar
             </button>
 
-            <button @click="etapa = 'prioridade'">
+            <button class="back-button" @click="etapa = 'prioridade'">
                 Voltar
             </button>
         </section>
@@ -92,22 +93,22 @@
             <div v-else>
                 <h2>{{ mensagem }}</h2>
 
-                <h2>{{ senha.codigo }}</h2>
+                <h1 class="result-code">{{ senha.codigo }}</h1>
 
-                <p>
-                    <strong>Serviço:</strong>
-                    {{ descricaoTipo(senha.tipo) }}
-                </p>
-
-                <p>
-                    <strong>Prioridade:</strong>
-                    {{ senha.prioridade ? 'Sim' : 'Não' }}
-                </p>
-
-                <p>
-                    <strong>Pessoas na sua frente:</strong>
-                    {{ senha.fila }}
-                </p>
+                <div class="result-details">
+                    <span>
+                        <strong>Serviço:</strong>
+                        {{ descricaoTipo(senha.tipo) }}
+                    </span>
+                    <span>
+                        <strong>Prioridade:</strong>
+                        {{ senha.prioridade ? 'Sim' : 'Não' }}
+                    </span>
+                    <span>
+                        <strong>Pessoas na sua frente:</strong>
+                        {{ senha.fila }}
+                    </span>
+                </div>
             </div>
 
             <button @click="reiniciar()">

@@ -1,0 +1,56 @@
+.panel-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(180px, 1fr);
+    gap: 20px;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.current-panel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+}
+
+.current-password {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 80vh;
+    border: 2px solid #999;
+    text-align: center;
+}
+
+.current-password h1 {
+    margin: 0;
+    font-size: 300px;
+    line-height: 1;
+}
+
+.current-password p {
+    margin: 20px 0 0;
+    font-size: 150px;
+}
+
+.recent-panel ul {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.recent-panel li {
+    padding: 10px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+}
+
+.connection-message {
+    grid-column: 1 / -1;
+}
+
