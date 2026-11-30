@@ -18,7 +18,7 @@ CREATE TABLE `controle_fila` (
 --
 
 INSERT INTO `controle_fila` (`tipo`, `prioritarias_consecutivas`) VALUES
-('C', 0),
+('C', 1),
 ('E', 0),
 ('LIC', 0);
 
@@ -34,16 +34,16 @@ CREATE TABLE `guiches` (
   `atende_emissao` tinyint(1) DEFAULT NULL,
   `atende_lic` tinyint(1) DEFAULT NULL,
   `abertura` datetime DEFAULT NULL,
-  `prioritarias_consecutivas` int NOT NULL DEFAULT 0
+  `prioritarias_consecutivas` int(11) NOT NULL DEFAULT 0
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Despejando dados para a tabela `guiches`
 --
 
-INSERT INTO `guiches` (`ID`, `atende_cnh`, `atende_emissao`, `atende_lic`, `abertura`) VALUES
-(1, NULL, NULL, NULL, NULL),
-(2, NULL, NULL, NULL, NULL);
+INSERT INTO `guiches` (`ID`, `atende_cnh`, `atende_emissao`, `atende_lic`, `abertura`, `prioritarias_consecutivas`) VALUES
+(1, NULL, NULL, NULL, NULL, 0),
+(2, NULL, NULL, NULL, NULL, 0);
 
 -- --------------------------------------------------------
 
@@ -61,10 +61,19 @@ CREATE TABLE `senhas` (
   `chamada` datetime DEFAULT NULL,
   `inicio_atendimento` datetime DEFAULT NULL,
   `termino_atendimento` datetime DEFAULT NULL,
-  `guiche_id` int DEFAULT NULL
+  `guiche_id` int(11) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+--
+-- Despejando dados para a tabela `senhas`
+--
 
+INSERT INTO `senhas` (`ID`, `codigo`, `prioridade`, `tipo`, `stat`, `emissao`, `chamada`, `inicio_atendimento`, `termino_atendimento`, `guiche_id`) VALUES
+(1, 'E0000', 0, 'E', 'AGUARDANDO', '2026-12-01 12:00:00', NULL, NULL, NULL, NULL),
+(2, 'E0001', 0, 'E', 'AGUARDANDO', '2026-12-01 12:00:00', NULL, NULL, NULL, NULL),
+(3, 'EP0002', 1, 'E', 'AGUARDANDO', '2026-12-01 12:00:00', NULL, NULL, NULL, NULL),
+(4, 'C0003', 0, 'C', 'AGUARDANDO', '2026-12-01 12:00:00', NULL, NULL, NULL, NULL),
+(5, 'LIC0004', 0, 'LIC', 'AGUARDANDO', '2026-12-01 12:00:00', NULL, NULL, NULL, NULL);
 
 --
 -- Índices para tabelas despejadas
@@ -86,7 +95,9 @@ ALTER TABLE `guiches`
 -- Índices de tabela `senhas`
 --
 ALTER TABLE `senhas`
-  ADD PRIMARY KEY (`ID`);
+  ADD PRIMARY KEY (`ID`),
+  ADD KEY `idx_senhas_guiche_stat` (`guiche_id`,`stat`),
+  ADD KEY `idx_senhas_fila` (`stat`,`prioridade`,`emissao`,`ID`);
 
 --
 -- AUTO_INCREMENT para tabelas despejadas
@@ -102,13 +113,15 @@ ALTER TABLE `guiches`
 -- AUTO_INCREMENT de tabela `senhas`
 --
 ALTER TABLE `senhas`
-  MODIFY `ID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=1;
+  MODIFY `ID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=16;
+
+--
+-- Restrições para tabelas despejadas
+--
+
+--
+-- Restrições para tabelas `senhas`
+--
 ALTER TABLE `senhas`
-  ADD INDEX `idx_senhas_guiche_stat` (`guiche_id`, `stat`),
-  ADD INDEX `idx_senhas_fila` (`stat`, `prioridade`, `emissao`, `ID`),
   ADD CONSTRAINT `fk_senhas_guiche` FOREIGN KEY (`guiche_id`) REFERENCES `guiches` (`ID`);
 COMMIT;
-
-/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
-/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
-/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;

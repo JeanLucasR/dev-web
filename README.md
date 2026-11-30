@@ -1,7 +1,7 @@
 
-# Sistema Poupatempo
+# Sistema Poupatempo - Versão apresentação
 
-Miniprojeto de Desenvolvimento Web da UFSCar para gerenciamento de filas de atendimento do Poupatempo.
+Miniprojeto de Desenvolvimento Web da UFSCar para gerenciamento de filas de atendimento do Poupatempo. Versão para uma apresentação programada para dia 01/12/2026.
 
 ## Funcionalidades
 
@@ -43,6 +43,14 @@ Requisitos: JDK 17 ou superior recomendado, Maven, Tomcat 10.1 e MySQL (ou XAMPP
    - Usuário: http://localhost:8080/demo/user.html
    - Atendente: http://localhost:8080/demo/guiche.html
    - Painel: http://localhost:8080/demo/painel.html
+
+
+
+## Especificação da apresentação
+
+O web_mp2.sql começa com 5 senhas adicionadas com data de emissão para 01/12/2026, as 12:00 horas.
+Isso faz com que um guiche aberto antes deste horario considere as senhas geradas ali.
+Também o arquivo Senhas.java é modificado para que o seu contador de gerador de código comece em 5. 
 
 
 ## Integrantes

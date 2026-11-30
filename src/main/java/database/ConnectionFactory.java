@@ -17,9 +17,6 @@ public class ConnectionFactory {
 
         try {
             Class.forName("com.mysql.cj.jdbc.Driver");
-
-            System.out.println("MySQL Driver carregado com sucesso!");
-
         } catch (ClassNotFoundException e) {
             throw new SQLException(
                 "MySQL Connector/J não encontrado no classpath do Tomcat.",e

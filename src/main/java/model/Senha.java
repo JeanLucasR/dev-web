@@ -3,7 +3,7 @@ package model;
 import java.util.concurrent.atomic.AtomicInteger;
 
 public class Senha{
-    private static final AtomicInteger numero = new AtomicInteger(0);
+    private static final AtomicInteger numero = new AtomicInteger(5);
 
 
     private final String codigo;
