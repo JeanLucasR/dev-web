@@ -1,0 +1,101 @@
+
+#app {
+    max-width: 700px;
+    margin: 50px auto;
+    padding: 30px;
+    background-color: var(--cor-branca);
+    border-top: 5px solid var(--cor-institucional);
+    border-radius: var(--raio-borda);
+    box-shadow: var(--sombra);
+}
+
+#app .card {
+    border: none;
+    box-shadow: none;
+    padding: 0;
+}
+
+#app h1 {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.grupo, fieldset {
+    border: none;
+    padding: 20px;
+    margin: 0 0 25px;
+    background-color: var(--cor-cinza-claro);
+    border-radius: var(--raio-borda);
+    min-width: 0;
+}
+
+.grupo h3, legend {
+    color: var(--cor-primaria);
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.opcao,
+.grupo > div {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background-color: var(--cor-branca);
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio-borda);
+    padding: 15px;
+    margin-bottom: 10px;
+}
+
+.opcoes-guiche {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.opcao:has(input:checked),
+.grupo > div:has(input:checked) {
+    border-color: var(--cor-primaria);
+    background-color: var(--cor-erro);
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    accent-color: var(--cor-primaria);
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+label {
+    cursor: pointer;
+    font-size: 16px;
+}
+
+button[type="submit"] {
+    width: 100%;
+    min-height: 50px;
+    font-size: 18px;
+}
+
+#app > div:last-child:not(.card),
+#app .alert {
+    margin-top: 20px;
+}
+
+@media (max-width: 600px) {
+    #app {
+        margin: 20px 15px;
+        padding: 20px;
+    }
+
+    .grupo, fieldset {
+        padding: 15px;
+    }
+
+    .opcoes-guiche {
+        grid-template-columns: 1fr;
+    }
+}

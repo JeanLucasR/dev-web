@@ -1,65 +1,134 @@
+
 .user-app {
-    max-width: 720px;
-    margin: 40px auto;
-    padding: 0 20px;
+    max-width: 750px;
+    margin: 50px auto;
+    padding: 30px;
+    background-color: var(--cor-branca);
+    border-radius: var(--raio-borda);
+    border-top: 5px solid var(--cor-institucional);
+    box-shadow: var(--sombra);
     text-align: center;
-    font-family: Arial, sans-serif;
 }
 
-.user-app button {
-    padding: 12px 20px;
-    font-size: 16px;
+.user-app .card {
+    border: none;
+    box-shadow: none;
+    padding: 10px;
+}
+
+.user-app h2 {
+    font-size: 26px;
+    margin-bottom: 20px;
 }
 
 .type-options {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-    max-width: 520px;
-    margin: 28px auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin: 30px 0;
 }
 
 .type-options button {
-    min-height: 64px;
+    width: 100%;
+    min-height: 65px;
+    padding: 18px;
+    background-color: var(--cor-cinza-claro);
+    border: 2px solid var(--cor-borda);
+    color: var(--cor-texto);
+    font-size: 18px;
+}
+
+.type-options button:hover:not(:disabled) {
+    background-color: var(--cor-primaria);
+    border-color: var(--cor-primaria);
+    color: var(--cor-branca);
 }
 
 .priority-section {
-    margin: 36px auto;
+    margin: 30px 0;
 }
 
 .priority-options {
-    display: flex;
-    justify-content: center;
-    gap: 16px;
-    margin-top: 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-top: 25px;
 }
 
 .priority-options button {
-    min-width: 140px;
-    min-height: 64px;
+    min-height: 70px;
     font-size: 20px;
 }
 
-.user-app button.back-button {
-    padding: 8px 16px;
-}
-
 .confirmation-card {
-    max-width: 480px;
-    margin: 24px auto;
-    padding: 12px 20px;
-    border: 1px solid #999;
+    background-color: var(--cor-secundaria);
+    border-radius: var(--raio-borda);
+    padding: 25px;
+    margin: 25px 0;
     text-align: left;
 }
 
+.confirmation-card p:last-child {
+    margin-bottom: 0;
+}
+
+.back-button {
+    margin: 10px;
+}
+
 .result-code {
-    margin: 24px 0;
-    font-size: 56px;
+    color: var(--cor-primaria);
+    font-size: clamp(45px, 10vw, 90px);
+    letter-spacing: 2px;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+    margin: 20px 0;
 }
 
 .result-details {
     display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 12px 24px;
+    flex-direction: column;
+    gap: 15px;
+    background-color: var(--cor-secundaria);
+    border-radius: var(--raio-borda);
+    padding: 20px;
+    margin: 25px 0;
+    text-align: left;
+    font-size: 17px;
+}
+
+.steps {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 25px;
+}
+
+.steps span {
+    flex: 1;
+    height: 5px;
+    border-radius: 5px;
+    background-color: var(--cor-borda);
+}
+
+.steps .active {
+    background-color: var(--cor-primaria);
+}
+
+@media (max-width: 600px) {
+    .user-app {
+        margin: 20px 15px;
+        padding: 20px;
+    }
+
+    .user-app h2 {
+        font-size: 21px;
+    }
+
+    .type-options button {
+        font-size: 16px;
+    }
+
+    .result-details {
+        font-size: 15px;
+    }
 }

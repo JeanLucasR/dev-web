@@ -1,56 +1,142 @@
+
 .panel-layout {
     display: grid;
-    grid-template-columns: minmax(0, 4fr) minmax(180px, 1fr);
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
     gap: 20px;
-    min-height: 100vh;
-    padding: 20px;
+    min-height: calc(100vh - 76px);
+    padding: 25px;
 }
 
 .current-panel {
     display: flex;
-    align-items: center;
+    flex-direction: column;
     justify-content: center;
+    align-items: center;
     min-width: 0;
+    min-height: 65vh;
+    background-color: var(--cor-primaria);
+    color: var(--cor-branca);
+    border-radius: var(--raio-borda);
+    padding: 30px;
+    text-align: center;
+    box-shadow: var(--sombra);
+}
+
+.current-panel .eyebrow {
+    color: var(--cor-branca);
+    font-size: 24px;
+}
+
+.current-panel > p {
+    font-size: 22px;
 }
 
 .current-password {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
     width: 100%;
-    min-height: 80vh;
-    border: 2px solid #999;
-    text-align: center;
 }
 
 .current-password h1 {
-    margin: 0;
-    font-size: 300px;
-    line-height: 1;
+    font-size: clamp(45px, 9vw, 200px);
+    line-height: 1.1;
+    margin: 20px 0;
+    color: var(--cor-branca);
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
 }
 
 .current-password p {
-    margin: 20px 0 0;
-    font-size: 150px;
+    font-size: clamp(28px, 4.5vw, 90px);
+    font-weight: bold;
+    margin: 0;
+}
+
+.recent-panel {
+    min-width: 0;
+    background-color: var(--cor-branca);
+    border-top: 5px solid var(--cor-institucional);
+    border-radius: var(--raio-borda);
+    padding: 25px;
+    box-shadow: var(--sombra);
+}
+
+.recent-panel h2,
+.recent-panel h3 {
+    color: var(--cor-primaria);
+    font-size: clamp(20px, 2vw, 35px);
+    text-align: center;
+    margin-bottom: 25px;
 }
 
 .recent-panel ul {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    margin: 0;
-    padding: 0;
     list-style: none;
+    padding: 0;
+    margin: 0;
 }
 
 .recent-panel li {
-    padding: 10px;
-    border: 1px solid #ccc;
-    font-size: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 20px;
+    margin-bottom: 15px;
+    background-color: var(--cor-secundaria);
+    border-left: 4px solid var(--cor-primaria);
+    border-radius: var(--raio-borda);
+    font-size: clamp(16px, 1.7vw, 30px);
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+.recent-panel li strong {
+    font-size: clamp(20px, 2vw, 36px);
+}
+
+.recent-panel li span {
+    font-size: clamp(14px, 1.3vw, 24px);
 }
 
 .connection-message {
     grid-column: 1 / -1;
+    background-color: var(--cor-erro);
+    color: var(--cor-primaria-escura);
+    border-radius: var(--raio-borda);
+    padding: 15px;
+    text-align: center;
+    font-weight: bold;
 }
 
+.connection-message p {
+    margin: 0;
+}
+
+.current-password.highlight {
+    animation: destacar 0.8s ease-in-out 2;
+}
+
+@keyframes destacar {
+    50% {
+        opacity: 0.65;
+    }
+}
+
+@media (max-width: 760px) {
+    .panel-layout {
+        grid-template-columns: 1fr;
+        padding: 15px;
+    }
+
+    .current-panel {
+        min-height: 45vh;
+        padding: 20px;
+    }
+
+    .current-password h1 {
+        font-size: clamp(40px, 12vw, 90px);
+    }
+
+    .recent-panel {
+        padding: 20px;
+    }
+}
